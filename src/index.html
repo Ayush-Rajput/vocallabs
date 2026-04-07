@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VocalFlow UI</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1e1e1e;
+      color: #eeeeee;
+      padding: 20px;
+      margin: 0;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+    }
+    .card {
+      background: #2d2d2d;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+    .status {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      background: #444;
+    }
+    .status.listening {
+      background: #d32f2f;
+      color: white;
+    }
+    .status.idle {
+      background: #388e3c;
+      color: white;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      border-bottom: 1px solid #444;
+      padding-bottom: 5px;
+    }
+    .value {
+      font-weight: bold;
+      color: #90caf9;
+    }
+    a {
+      color: #81d4fa;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>VocalFlow Windows</h1>
+  <p>Hold configured Hotkey to dictate</p>
+
+  <div class="card">
+    <h3>Microphone Status</h3>
+    <div>Status: <span id="mic-status" class="status idle">Idle</span></div>
+    <div style="margin-top: 10px; font-size: 0.9em; color:#bbb;" id="transcript-preview">Waiting for dictation...</div>
+  </div>
+
+  <div class="card">
+    <h3>Account Balances</h3>
+    <div class="row">
+      <span>Deepgram Balance</span>
+      <span id="dg-balance" class="value">Loading...</span>
+    </div>
+    <div class="row" style="border:none;">
+      <span>Groq Balance</span>
+      <span class="value"><a href="https://console.groq.com/billing" target="_blank">Check via Console</a></span>
+    </div>
+  </div>
+  
+  <script src="./renderer.js"></script>
+</body>
+</html>

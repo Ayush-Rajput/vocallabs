@@ -1,0 +1,19 @@
+{
+  "name": "vocalflow-win",
+  "version": "1.0.0",
+  "description": "Windows port of VocalFlow using Electron",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder -w"
+  },
+  "dependencies": {
+    "node-record-lpcm16": "^1.0.1",
+    "uiohook-napi": "^1.5.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
